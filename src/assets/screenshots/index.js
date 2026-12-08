@@ -95,3 +95,11 @@ export const ConeicImages = [
     { id: 3, src: require('./coneic3.png'), alt: 'CONEIC 2026' },
     { id: 4, src: require('./coneic4.png'), alt: 'CONEIC 2026' },
 ];
+
+export const MagaliImages = [
+    { id: 1, src: require('./magali1.png'), alt: 'Página Personal - Magalí González Giacinto' },
+    { id: 2, src: require('./magali2.png'), alt: 'Página Personal - Magalí González Giacinto' },
+    { id: 3, src: require('./magali3.png'), alt: 'Página Personal - Magalí González Giacinto' },
+    { id: 4, src: require('./magali4.png'), alt: 'Página Personal - Magalí González Giacinto' },
+    { id: 5, src: require('./magali5.png'), alt: 'Página Personal - Magalí González Giacinto' },
+];
