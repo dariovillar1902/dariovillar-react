@@ -102,4 +102,5 @@ export const MagaliImages = [
     { id: 3, src: require('./magali3.png'), alt: 'Página Personal - Magalí González Giacinto' },
     { id: 4, src: require('./magali4.png'), alt: 'Página Personal - Magalí González Giacinto' },
     { id: 5, src: require('./magali5.png'), alt: 'Página Personal - Magalí González Giacinto' },
+    { id: 6, src: require('./magali6.png'), alt: 'Página Personal - Magalí González Giacinto' },
 ];
