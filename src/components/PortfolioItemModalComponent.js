@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Image, Modal, Carousel, Button, Form } from 'react-bootstrap'
-import { WordleImages, ViajesImages, FacultadImages, HelplabImages, CAHImages, QWQImages, ArgImages, DarioVillarImages, SyzygyImages, NextPlanImages, EssenImages, OncImages, ConeicImages } from '../assets/screenshots';
+import { WordleImages, ViajesImages, FacultadImages, HelplabImages, CAHImages, QWQImages, ArgImages, DarioVillarImages, SyzygyImages, NextPlanImages, EssenImages, OncImages, ConeicImages, MagaliImages } from '../assets/screenshots';
 import { LanguageContext } from './languageContext';
 
 export const PortfolioItemModalComponent = ({ index, proyecto, showModal, handleClose }) => {
@@ -18,7 +18,8 @@ export const PortfolioItemModalComponent = ({ index, proyecto, showModal, handle
         NextPlan: NextPlanImages,
         Essen: EssenImages,
         Onc: OncImages,
-        Coneic: ConeicImages
+        Coneic: ConeicImages,
+        Magali: MagaliImages
     }
 
     return (
