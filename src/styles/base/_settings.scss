@@ -1,6 +1,6 @@
-// Colors
+// Colors (Sass, kept for legacy partials)
 
-$primary: #5c62c5;
+$primary: #1c3f94;
 $dark-grey: #363636;
 $light-grey: #d8d8d8;
 $progressExxon: 100%;
@@ -10,3 +10,55 @@ $progressEssen: 100%;
 $progressChevron: 100%;
 $progressOnc: 100%;
 $progressAnyoneAI: 15%;
+
+// Cartel de obra tokens. Light = daylight on a fresh concrete wall;
+// dark = the same site at night. Panels stay obra blue in both.
+:root {
+  --ground: #e6e8ea;
+  --ground-raised: #f4f5f6;
+  --ink: #0e1a2b;
+  --ink-soft: #3b4859;
+  --rule: rgba(14, 26, 43, 0.18);
+  --panel: #1c3f94;
+  --panel-deep: #14306f;
+  --panel-ink: #ffffff;
+  --panel-ink-soft: #c7d4f1;
+  --panel-rule: rgba(255, 255, 255, 0.26);
+  --celeste: #74acdf;
+  --steel: #9aa3ad;
+  --steel-dark: #6b7580;
+  --safety: #ffc61a;
+  --focus: #1c3f94;
+
+  --font-display: "Encode Sans Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Encode Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --frame: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 104px;
+  --page-max: 1200px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ground: #17191c;
+  --ground-raised: #202327;
+  --ink: #eceeef;
+  --ink-soft: #b0b5ba;
+  --rule: rgba(236, 238, 239, 0.16);
+  --panel: #2147a3;
+  --panel-deep: #18367f;
+  --panel-ink-soft: #d3ddf5;
+  --steel: #5d6773;
+  --steel-dark: #444d58;
+  --focus: #ffc61a;
+
+  color-scheme: dark;
+}

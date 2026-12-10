@@ -2,13 +2,13 @@ import React from 'react';
 import { SobreMiDescripcionComponent } from './SobreMiDescripcionComponent';
 import { SobreMiDetalleComponent } from './SobreMiDetalleComponent';
 
-export const SobreMiItemComponent = ({ index, item }) => {
+export const SobreMiItemComponent = ({ item }) => {
+    const isFlipped = item.id % 2 === 0;
 
     return (
-        <>
-            <SobreMiDescripcionComponent key={index} item={item} />
-            <SobreMiDetalleComponent key={index} item={item} />
-            <hr className='lineaHorizontal' />
-        </>
+        <article className={'sheet' + (isFlipped ? ' sheet--flip' : '')} aria-labelledby={`sheet-${item.id}`}>
+            <SobreMiDescripcionComponent item={item} />
+            <SobreMiDetalleComponent item={item} />
+        </article>
     )
 }

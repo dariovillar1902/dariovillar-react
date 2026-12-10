@@ -1,233 +1,114 @@
-.divfoto {
-  margin: auto;
-  text-align: center;
-  padding-top: 50px;
-}
+// About: each chapter is a sheet. Text and photo sit on the concrete
+// ground; the figures are bolted underneath as a small cartel.
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "text photo"
+    "ficha ficha";
+  gap: var(--space-5) var(--space-6);
+  padding: var(--space-6) 0;
+  border-top: 2px solid var(--ink);
 
-.descripcion {
-  text-align: justify;
-}
-
-.infoadicional {
-  text-align: center;
-  color: #fbfbff;
-}
-
-h5 {
-  margin: 10px auto;
-}
-
-.tituloadicional {
-  margin: 80px 0 20px 0;
-}
-
-.filaabajo {
-  margin-bottom: 50px;
-}
-
-.verMas {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  color: white !important;
-  font-weight: bold;
-  font-family: "Montserrat", sans-serif;
-  border-radius: 8px;
-  padding: 10px 24px;
-  margin: 0 12px;
-  border: none;
-  letter-spacing: 0.03em;
-  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 15px rgba(89, 72, 213, 0.3);
-  cursor: pointer;
-
-  &:hover {
-    opacity: 0.88;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(89, 72, 213, 0.45);
-  }
-
-  &:active {
-    transform: translateY(0);
+  &:last-child {
+    padding-bottom: 0;
   }
 }
 
-.progress {
-  background: rgba(255, 255, 255, 0.1);
-  justify-content: flex-start;
-  border-radius: 100px;
-  align-items: center;
-  position: relative;
-  padding: 0 5px;
+.sheet--flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "photo text"
+    "ficha ficha";
+}
+
+.sheet__text {
+  grid-area: text;
+
+  h2 {
+    margin: 0 0 var(--space-4);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .descripcion {
+    margin: 0;
+  }
+}
+
+.sheet__photo {
+  grid-area: photo;
+  margin: 0;
+  align-self: start;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    background: var(--ground-raised);
+  }
+}
+
+.sheet__ficha {
+  grid-area: ficha;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-5);
+}
+
+.sheet__fields {
+  margin: 0;
+  grid-row: span 2;
+}
+
+.sheet__figure {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.sheet__ficha .cartel__row {
+  grid-template-columns: 1fr auto;
+}
+
+.sheet__actions {
   display: flex;
-  height: 40px;
-  width: 100%;
-  max-width: 300px;
-  margin: 40px auto;
-  font-size: 30px;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-self: end;
 }
 
-.darkProgress {
-  border: 1px solid rgba(251, 251, 255, 0.2);
-  background: rgba(251, 251, 255, 0.06) !important;
-}
-
-.lightProgress {
-  border: 1px solid rgba(13, 1, 6, 0.15);
-  background: rgba(13, 1, 6, 0.05) !important;
-}
-
-.progress-value {
-  border-radius: 100px;
-  height: 30px;
-  width: 0;
-  background: linear-gradient(90deg, #388697, #5948d5);
-  box-shadow: 0 4px 20px rgba(89, 72, 213, 0.4);
-}
-
-.darkProgressValue {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  box-shadow: 0 4px 20px rgba(89, 72, 213, 0.5);
-}
-
-.lightProgressValue {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  box-shadow: 0 4px 20px rgba(56, 134, 151, 0.4);
-}
-
-.lightTooltip {
-  background: #fff;
-  color: #0d0106;
-}
-
-#progressChevron {
-  animation: load1 10s normal forwards;
-}
-
-#progressEssen {
-  animation: load2 10s normal forwards;
-}
-
-#progressExxon {
-  animation: load3 10s normal forwards;
-}
-
-#progressDev {
-  animation: load4 10s normal forwards;
-}
-
-#progressCivil {
-  animation: load5 10s normal forwards;
-}
-
-#progressOnc {
-  animation: load6 10s normal forwards;
-}
-
-#progressAnyoneAI {
-  animation: load7 10s normal forwards;
-}
-
-@keyframes load1 {
-  0% {
-    width: 0;
+@media (max-width: 860px) {
+  .sheet,
+  .sheet--flip {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "text"
+      "photo"
+      "ficha";
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
   }
-  100% {
-    width: $progressChevron;
+
+  .sheet__ficha {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+  }
+
+  .sheet__fields {
+    grid-row: auto;
   }
 }
 
-@keyframes load2 {
-  0% {
-    width: 0;
+@media (max-width: 576px) {
+  .sheet__ficha .cartel__row {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
   }
-  100% {
-    width: $progressEssen;
-  }
-}
-
-@keyframes load3 {
-  0% {
-    width: 0;
-  }
-  100% {
-    width: $progressExxon;
-  }
-}
-
-@keyframes load4 {
-  0% {
-    width: 0;
-  }
-  100% {
-    width: $progressDev;
-  }
-}
-
-@keyframes load5 {
-  0% {
-    width: 0;
-  }
-  100% {
-    width: $progressCivil;
-  }
-}
-
-@keyframes load6 {
-  0% {
-    width: 0;
-  }
-  100% {
-    width: $progressOnc;
-  }
-}
-
-@keyframes load7 {
-  0% {
-    width: 0;
-  }
-  100% {
-    width: $progressAnyoneAI;
-  }
-}
-
-.fotoSobreMi {
-  width: 80% !important;
-  margin: auto;
-}
-
-.divFoto {
-  text-align: center;
-  align-items: center;
-  vertical-align: middle;
-  display: flex;
-}
-
-.divProgreso {
-  text-align: center;
-  align-items: center;
-}
-
-.linksUtiles {
-  color: #fbfbff;
-}
-
-.linksUtiles:hover {
-  color: #ff331f !important;
-}
-
-.verMasLink {
-  color: #fbfbff !important;
-  text-decoration: none;
-}
-
-h3 {
-  color: #ff331f;
-}
-
-.lineaHorizontal {
-  width: 100%;
-  border: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #388697, #5948d5, transparent);
-  opacity: 0.5;
-  margin: 20px 0;
 }

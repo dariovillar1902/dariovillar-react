@@ -2,16 +2,14 @@ import { createContext, useEffect, useState } from "react";
 
 export const LanguageContext = createContext();
 
+const readInitialIsSpanish = () => JSON.parse(localStorage.getItem('isSpanish')) !== false;
+
 export const LanguageProvider = (props) => {
-    const [isSpanish, setIsSpanish] = useState(true);
+    const [isSpanish, setIsSpanish] = useState(readInitialIsSpanish);
+
     useEffect(() => {
-        const isSpanishStored = JSON.parse(localStorage.getItem('isSpanish'));
-        if (isSpanishStored !== null && isSpanishStored === false) {
-            setIsSpanish(false);
-        } else {
-            setIsSpanish(true);
-        }
-    }, [isSpanish])
+        document.documentElement.lang = isSpanish ? 'es' : 'en';
+    }, [isSpanish]);
 
     const toggleLanguage = () => {
         setIsSpanish(!isSpanish);

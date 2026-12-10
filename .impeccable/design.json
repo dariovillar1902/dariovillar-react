@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T08:10:00-03:00",
+  "title": "Design System: Darío Villar",
+  "extensions": {
+    "colorMeta": {
+      "panel": { "role": "primary", "displayName": "Obra Blue Enamel", "canonical": "#1c3f94", "tonalRamp": ["#0b1a3f", "#112860", "#14306f", "#1c3f94", "#2f57b5", "#5679c9", "#9db3e3", "#dfe6f6"] },
+      "panel-deep": { "role": "primary", "displayName": "Deep Enamel", "canonical": "#14306f" },
+      "panel-night": { "role": "primary", "displayName": "Obra Blue Enamel (night)", "canonical": "#2147a3" },
+      "panel-deep-night": { "role": "primary", "displayName": "Deep Enamel (night)", "canonical": "#18367f" },
+      "panel-ink": { "role": "primary", "displayName": "Set-Type White", "canonical": "#ffffff" },
+      "panel-ink-soft": { "role": "primary", "displayName": "Set-Type Label", "canonical": "#c7d4f1" },
+      "panel-ink-soft-night": { "role": "primary", "displayName": "Set-Type Label (night)", "canonical": "#d3ddf5" },
+      "panel-rule": { "role": "primary", "displayName": "Panel Hairline", "canonical": "rgba(255, 255, 255, 0.26)" },
+      "celeste": { "role": "secondary", "displayName": "Celeste Band", "canonical": "#74acdf", "tonalRamp": ["#14324f", "#1f4b75", "#2f6aa1", "#4f8cc6", "#74acdf", "#98c3e8", "#c0dbf2", "#e6f1fa"] },
+      "safety": { "role": "tertiary", "displayName": "Safety Yellow", "canonical": "#ffc61a", "tonalRamp": ["#3d2d00", "#6b5000", "#a37900", "#e0a800", "#ffc61a", "#ffd65c", "#ffe699", "#fff6d6"] },
+      "safety-stripe": { "role": "tertiary", "displayName": "Hazard Stripe Amber", "canonical": "#e0a800" },
+      "steel": { "role": "neutral", "displayName": "Galvanised Steel", "canonical": "#9aa3ad", "tonalRamp": ["#22272d", "#363d45", "#444d58", "#5d6773", "#6b7580", "#9aa3ad", "#c6cbd1", "#eceef0"] },
+      "steel-dark": { "role": "neutral", "displayName": "Dark Steel", "canonical": "#6b7580" },
+      "steel-night": { "role": "neutral", "displayName": "Galvanised Steel (night)", "canonical": "#5d6773" },
+      "steel-dark-night": { "role": "neutral", "displayName": "Dark Steel (night)", "canonical": "#444d58" },
+      "ground": { "role": "neutral", "displayName": "Fresh Concrete", "canonical": "#e6e8ea", "tonalRamp": ["#17191c", "#202327", "#3a3e43", "#6a6f75", "#a9adb2", "#d4d7da", "#e6e8ea", "#f4f5f6"] },
+      "ground-raised": { "role": "neutral", "displayName": "Paper on Concrete", "canonical": "#f4f5f6" },
+      "ground-night": { "role": "neutral", "displayName": "Night Site", "canonical": "#17191c" },
+      "ground-raised-night": { "role": "neutral", "displayName": "Paper at Night", "canonical": "#202327" },
+      "ink": { "role": "neutral", "displayName": "Site Ink", "canonical": "#0e1a2b" },
+      "ink-soft": { "role": "neutral", "displayName": "Site Ink Soft", "canonical": "#3b4859" },
+      "ink-night": { "role": "neutral", "displayName": "Site Ink (night)", "canonical": "#eceeef" },
+      "ink-soft-night": { "role": "neutral", "displayName": "Site Ink Soft (night)", "canonical": "#b0b5ba" },
+      "rule": { "role": "neutral", "displayName": "Ground Hairline", "canonical": "rgba(14, 26, 43, 0.18)" },
+      "rule-night": { "role": "neutral", "displayName": "Ground Hairline (night)", "canonical": "rgba(236, 238, 239, 0.16)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name on the home cartel only." },
+      "headline": { "displayName": "Headline", "purpose": "Page h1 in the page head." },
+      "section": { "displayName": "Section", "purpose": "Section heads such as Obras recientes, about-sheet h2, contact h2." },
+      "title": { "displayName": "Title", "purpose": "Project sign titles." },
+      "roles": { "displayName": "Roles", "purpose": "The two professions under the name." },
+      "body": { "displayName": "Body", "purpose": "Running text; descriptions at 1.7 line-height and 60ch max." },
+      "value": { "displayName": "Value", "purpose": "Right column of every label/value row, tabular numerals." },
+      "button": { "displayName": "Button", "purpose": "Every plate button and the sign action strip." },
+      "label": { "displayName": "Label", "purpose": "Left column of every row, form labels, table heads, avance labels." }
+    },
+    "shadows": [
+      { "name": "sign-standoff", "value": "0 18px 40px -24px rgba(14, 26, 43, 0.55)", "purpose": "The shared cartel component only; the sign stands slightly off the wall." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions (0.18s colour/border, 0.25s render filter) and the avance fill." },
+      { "name": "avance-fill", "value": "1.6s var(--ease-out) forwards, once on load", "purpose": "Avance-de-obra bars grow to their percentage; land immediately under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "576px" },
+      { "name": "portfolio-collapse", "value": "760px" },
+      { "name": "stack", "value": "860px" },
+      { "name": "portfolio-featured", "value": "900px" },
+      { "name": "nav-collapse", "value": "991.98px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Obra Button",
+      "kind": "button",
+      "refersTo": "button-obra",
+      "description": "Primary action on the concrete ground: blue plate, white condensed caps, inverts on press.",
+      "html": "<a class=\"ds-btn-obra\" href=\"#\">Ver portfolio</a>",
+      "css": ".ds-btn-obra { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; background: var(--panel, #1c3f94); color: var(--panel-ink, #fff); border: 2px solid var(--panel, #1c3f94); border-radius: 0; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), color 0.18s cubic-bezier(0.16,1,0.3,1); } .ds-btn-obra:hover { background: var(--panel-deep, #14306f); border-color: var(--panel-deep, #14306f); } .ds-btn-obra:active { background: var(--panel-ink, #fff); color: var(--panel, #1c3f94); } .ds-btn-obra:focus-visible { outline: 3px solid var(--focus, #1c3f94); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on the ground: ink outline, fills ink on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Descargar CV</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; background: transparent; color: var(--ink, #0e1a2b); border: 2px solid currentColor; border-radius: 0; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), color 0.18s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: var(--ink, #0e1a2b); border-color: var(--ink, #0e1a2b); color: var(--ground, #e6e8ea); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--focus, #1c3f94); outline-offset: 3px; }"
+    },
+    {
+      "name": "Plate Button on a Panel",
+      "kind": "button",
+      "refersTo": "button-on-panel",
+      "description": "Action inside a blue sign: white plate, blue type, celeste on hover, inverts to blue on press.",
+      "html": "<div class=\"ds-panel-demo\"><a class=\"ds-btn-on-panel\" href=\"#\">Portfolio</a> <a class=\"ds-btn-plate\" href=\"#\">Contacto</a></div>",
+      "css": ".ds-panel-demo { background: #1c3f94; padding: 24px; display: flex; gap: 8px; } .ds-btn-on-panel, .ds-btn-plate { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 2px solid #fff; border-radius: 0; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), color 0.18s cubic-bezier(0.16,1,0.3,1); } .ds-btn-on-panel { background: #fff; color: #1c3f94; } .ds-btn-on-panel:hover { background: #74acdf; border-color: #74acdf; color: #0e1a2b; } .ds-btn-on-panel:active { background: #1c3f94; color: #fff; } .ds-btn-plate { background: transparent; color: #fff; } .ds-btn-plate:hover { background: #74acdf; border-color: #74acdf; color: #0e1a2b; } .ds-btn-on-panel:focus-visible, .ds-btn-plate:focus-visible { outline: 3px solid #ffc61a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Cartel with Field Rows",
+      "kind": "card",
+      "refersTo": "cartel",
+      "description": "The signature sign: obra-blue panel, 6px steel frame, corner bolts, standoff shadow, ruled label/value rows.",
+      "html": "<div class=\"ds-cartel\"><dl><div class=\"ds-cartel__row\"><dt>Obra actual</dt><dd>Lead Software Engineer</dd></div><div class=\"ds-cartel__row\"><dt>Ubicación</dt><dd>Buenos Aires</dd></div><div class=\"ds-cartel__row\"><dt>Desde</dt><dd>2021</dd></div></dl></div>",
+      "css": ".ds-cartel { position: relative; padding: 40px; background: #1c3f94; color: #fff; border: 6px solid #9aa3ad; box-shadow: 0 18px 40px -24px rgba(14,26,43,0.55); font-family: 'Encode Sans', system-ui, sans-serif; } .ds-cartel::before { content: ''; position: absolute; inset: 8px; pointer-events: none; background: radial-gradient(circle, #9aa3ad 0 3px, transparent 3.5px) top left / 10px 10px no-repeat, radial-gradient(circle, #9aa3ad 0 3px, transparent 3.5px) top right / 10px 10px no-repeat, radial-gradient(circle, #9aa3ad 0 3px, transparent 3.5px) bottom left / 10px 10px no-repeat, radial-gradient(circle, #9aa3ad 0 3px, transparent 3.5px) bottom right / 10px 10px no-repeat; } .ds-cartel dl { margin: 0; } .ds-cartel__row { display: grid; grid-template-columns: minmax(8.5rem, 11rem) 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.26); } .ds-cartel__row:last-child { border-bottom: 1px solid rgba(255,255,255,0.26); } .ds-cartel__row dt { font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #c7d4f1; } .ds-cartel__row dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Project Sign",
+      "kind": "custom",
+      "refersTo": "obra-sign",
+      "description": "Each project as its own small cartel; the whole sign is the button and inverts to white on press.",
+      "html": "<button class=\"ds-obra\" type=\"button\"><span class=\"ds-obra__render\"></span><span class=\"ds-obra__title\">COMPR.AR</span><span class=\"ds-obra__fields\"><span class=\"ds-obra__row\"><span class=\"ds-obra__label\">Fecha</span><span>2022</span></span><span class=\"ds-obra__row\"><span class=\"ds-obra__label\">Plazo</span><span>18 meses</span></span></span><span class=\"ds-obra__action\">Ver este proyecto</span></button>",
+      "css": ".ds-obra { display: flex; flex-direction: column; width: 280px; padding: 0; text-align: left; background: #1c3f94; color: #fff; border: 6px solid #9aa3ad; border-radius: 0; font-family: 'Encode Sans', system-ui, sans-serif; cursor: pointer; transition: border-color 0.18s cubic-bezier(0.16,1,0.3,1), background-color 0.18s cubic-bezier(0.16,1,0.3,1); } .ds-obra:hover { border-color: #14306f; } .ds-obra:focus-visible { outline: 3px solid #1c3f94; outline-offset: 4px; } .ds-obra__render { display: block; aspect-ratio: 16 / 10; background: #c6cbd1; border-bottom: 6px solid #9aa3ad; } .ds-obra__title { display: block; padding: 24px 24px 16px; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 1.35rem; line-height: 1.05; text-transform: uppercase; } .ds-obra__fields { display: block; padding: 0 24px; margin-bottom: 24px; font-size: 0.9rem; } .ds-obra__row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 16px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.26); font-variant-numeric: tabular-nums; } .ds-obra__label { font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #c7d4f1; } .ds-obra__action { display: flex; margin-top: auto; padding: 12px 24px; background: #fff; color: #1c3f94; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; } .ds-obra:active { background: #fff; color: #1c3f94; } .ds-obra:active .ds-obra__label { color: #1c3f94; } .ds-obra:active .ds-obra__action { background: #1c3f94; color: #fff; }"
+    },
+    {
+      "name": "Avance de Obra",
+      "kind": "custom",
+      "refersTo": "avance",
+      "description": "Progress strip on a panel: hazard-striped safety fill over a deep-blue track; the only place stripes appear.",
+      "html": "<div class=\"ds-avance-demo\"><div class=\"ds-avance__label\"><span>Avance de obra</span><span>49,86%</span></div><div class=\"ds-avance__track\"><div class=\"ds-avance__fill\"></div></div></div>",
+      "css": ".ds-avance-demo { display: grid; gap: 6px; padding: 24px; background: #1c3f94; } .ds-avance__label { display: flex; justify-content: space-between; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #c7d4f1; } .ds-avance__label span:last-child { color: #fff; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; } .ds-avance__track { height: 14px; background: #14306f; border: 1px solid rgba(255,255,255,0.26); } .ds-avance__fill { height: 100%; width: 49.86%; background: repeating-linear-gradient(-45deg, #ffc61a 0 10px, #e0a800 10px 20px); }"
+    },
+    {
+      "name": "Field Input on the Form Cartel",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "White plate input on the blue contact cartel; safety-yellow focus.",
+      "html": "<div class=\"ds-form-demo\"><label class=\"ds-field-label\" for=\"ds-name\">Nombre</label><input class=\"ds-field-input\" id=\"ds-name\" type=\"text\" placeholder=\"Tu nombre\"></div>",
+      "css": ".ds-form-demo { display: grid; gap: 8px; padding: 24px; background: #1c3f94; } .ds-field-label { font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #c7d4f1; } .ds-field-input { min-height: 46px; padding: 10px 12px; background: #fff; color: #0e1a2b; border: 2px solid #fff; border-radius: 0; font-family: 'Encode Sans', system-ui, sans-serif; font-size: 1rem; caret-color: #1c3f94; } .ds-field-input:focus-visible { outline: 3px solid #ffc61a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Site Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "The fence band: ground-coloured, 2px steel rule, blue bar under the current link, square controls that fill ink when pressed.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav__brand\">Darío Villar</span><a class=\"ds-nav__link is-current\" href=\"#\">Inicio</a><a class=\"ds-nav__link\" href=\"#\">Portfolio</a><a class=\"ds-nav__link\" href=\"#\">Contacto</a><button class=\"ds-bar-control\" type=\"button\" aria-pressed=\"false\">Tema</button><span class=\"ds-lang\"><span class=\"is-on\">ES</span><span>EN</span></span></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 0 24px; background: #e6e8ea; border-bottom: 2px solid #9aa3ad; font-family: 'Encode Sans', system-ui, sans-serif; } .ds-nav__brand { font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 1.35rem; letter-spacing: 0.02em; text-transform: uppercase; color: #0e1a2b; margin-right: auto; } .ds-nav__link { padding: 20px 0 17px; color: #3b4859; font-weight: 600; font-size: 0.95rem; text-decoration: none; border-bottom: 3px solid transparent; } .ds-nav__link:hover { color: #0e1a2b; } .ds-nav__link.is-current { color: #0e1a2b; border-bottom-color: #1c3f94; } .ds-nav__link:focus-visible, .ds-bar-control:focus-visible { outline: 3px solid #1c3f94; outline-offset: 3px; } .ds-bar-control { min-height: 40px; padding: 6px 12px; background: transparent; color: #0e1a2b; border: 2px solid rgba(14,26,43,0.18); border-radius: 0; font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; } .ds-bar-control:hover { border-color: #0e1a2b; } .ds-bar-control:active, .ds-bar-control[aria-pressed='true'] { background: #0e1a2b; color: #e6e8ea; border-color: #0e1a2b; } .ds-lang { display: inline-flex; border: 2px solid rgba(14,26,43,0.18); } .ds-lang span { padding: 8px 10px; font-family: 'Encode Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; letter-spacing: 0.06em; color: #3b4859; } .ds-lang .is-on { background: #1c3f94; color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cartel de Obra",
+    "overview": "The site is the signboard an Argentine construction site bolts to its fence: deep obra-blue enamel panels with white set type, framed in galvanised steel, bolted at the corners, standing on a pale concrete ground. A person who builds both software and buildings announces his works the way a public work does: name, professions, works in progress, dates, durations, stack, each as a ruled label/value row on a sign. Every project is its own small cartel; the home page is one large cartel on two steel posts.\n\nThe register is civic and plain, not tech-glossy. Density is moderate: big condensed black capitals for the thing being announced, regular-width text for everything read. Depth is physical (frame, bolts, one soft shadow as if the sign stands off the wall), never glassy. Colour is disciplined: blue carries the signs, celeste is the national thin band and the hover, steel is the frame, safety yellow appears only where something is live, in progress, or focused.\n\nThe world was built as a replacement for the previous teal-to-violet gradient developer portfolio (dark hero, gradient name, glassy cards), which it rejects.\n\nScope: this system covers the public portfolio routes `/`, `/sobremi`, `/portfolio`, `/contacto` and `/cv*`. The private tools `/jobs`, `/jobs/relocate` and `/interviews` keep their own older styling (rounded cards, violet shadows in `_jobboard.scss`, `_interview.scss`) and are outside this world; do not port either system into the other without a deliberate decision.",
+    "keyCharacteristics": [
+      "Obra-blue enamel panels (cartel) on a concrete ground, in both themes.",
+      "Galvanised steel frame (6px) and corner bolts on every sign.",
+      "Ruled label/value rows: label in condensed caps, value in regular text with tabular numerals.",
+      "Square corners everywhere.",
+      "Press inverts blue and white.",
+      "Safety yellow is reserved for live/progress/focus."
+    ],
+    "rules": [
+      { "name": "The Blue Signs Rule", "body": "Panels stay obra blue in both themes. The theme toggle changes the ground, ink and steel; it never turns a sign grey or black.", "section": "colors" },
+      { "name": "The Safety Yellow Rule", "body": "Yellow marks only what is live, in progress, or focused. It is never a decorative accent, a heading colour, or a button fill.", "section": "colors" },
+      { "name": "The Celeste Band Rule", "body": "Celeste is a band or a hover, never a surface.", "section": "colors" },
+      { "name": "The Label Then Value Rule", "body": "Every data field reads label first, value second, on a ruled row. A value never stands alone.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Dates, durations, percentages and figures are set in tabular numerals (`font-variant-numeric: tabular-nums`).", "section": "typography" },
+      { "name": "The Two Widths Rule", "body": "Condensed is for announcing (names, headings, labels, buttons); regular width is for reading. Don't set paragraphs in the condensed cut.", "section": "typography" },
+      { "name": "The Bolted Not Floating Rule", "body": "Signs are framed and bolted, not lifted. No hover lift, no glow, no glass blur.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put every announced thing on a blue cartel with the 6px steel frame and corner bolts.",
+      "Do set every data field as a ruled label/value row, label in condensed caps, value with tabular numerals.",
+      "Do invert blue and white on press for every button and project sign.",
+      "Do keep panels obra blue in both themes; let the theme change only ground, ink and steel.",
+      "Do keep every corner square.",
+      "Do use the spacing scale (4, 8, 16, 24, 40, 64, 104) and the 1200px column."
+    ],
+    "donts": [
+      "Don't use safety yellow for anything but live state, progress and focus.",
+      "Don't use hazard stripes outside the avance-de-obra bar.",
+      "Don't round corners, add glass blur, gradients on type, or glowing shadows: the teal-to-violet gradient portfolio is the rejected predecessor.",
+      "Don't add lift-on-hover shadows; the only shadow is the sign standoff.",
+      "Don't set running text in the condensed cut.",
+      "Don't pull the private tools' rounded violet styling into the public routes, or this world into the private tools, without a deliberate decision."
+    ]
+  }
+}

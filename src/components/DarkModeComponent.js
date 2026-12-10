@@ -1,14 +1,15 @@
 import React, { useContext } from 'react';
 import { DarkModeContext } from './darkModeContext';
+import { LanguageContext } from './languageContext';
 
 export const DarkModeComponent = () => {
     const { darkMode, toggleDarkMode } = useContext(DarkModeContext);
-    const handleClick = () => {
-        toggleDarkMode();
-    }
+    const { isSpanish } = useContext(LanguageContext);
 
     return (
-        <input type="checkbox" className="toggle" checked={darkMode} onClick={handleClick} />
+        <button type='button' className='bar-control' aria-pressed={darkMode} onClick={toggleDarkMode}>
+            <i className={'fas ' + (darkMode ? 'fa-moon' : 'fa-sun')} aria-hidden='true'></i>
+            <span>{isSpanish ? 'Modo oscuro' : 'Dark mode'}</span>
+        </button>
     )
 }
-

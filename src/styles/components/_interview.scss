@@ -3,7 +3,7 @@
 .iv-container {
   min-height: 100vh;
   padding: 40px 5% 80px;
-  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-family: var(--font-text);
 }
 
 .iv-dark {
@@ -25,10 +25,7 @@
 .iv-title {
   font-size: 2rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #388697, #5948d5);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink);
   margin: 0 0 4px;
 }
 
@@ -510,10 +507,7 @@
 .iv-score-number {
   font-size: 4rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #388697, #5948d5);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink);
   line-height: 1;
   margin-bottom: 8px;
 }
