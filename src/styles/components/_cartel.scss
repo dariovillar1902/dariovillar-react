@@ -1,0 +1,142 @@
+// Cartel de obra: an enamel-blue sign in a galvanised frame, bolted at the
+// corners. Shared by the home sign, the about sheets and the project signs.
+.cartel {
+  --focus: var(--safety);
+  position: relative;
+  background: var(--panel);
+  color: var(--panel-ink);
+  border: var(--frame) solid var(--steel);
+  box-shadow: 0 18px 40px -24px rgba(14, 26, 43, 0.55);
+
+  // corner bolts
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, var(--steel) 0 3px, transparent 3.5px) top left / 10px 10px no-repeat,
+      radial-gradient(circle, var(--steel) 0 3px, transparent 3.5px) top right / 10px 10px no-repeat,
+      radial-gradient(circle, var(--steel) 0 3px, transparent 3.5px) bottom left / 10px 10px no-repeat,
+      radial-gradient(circle, var(--steel) 0 3px, transparent 3.5px) bottom right / 10px 10px no-repeat;
+  }
+
+  a:not(.btn-obra) {
+    color: var(--panel-ink);
+  }
+}
+
+.cartel__row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 11rem) 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--panel-rule);
+
+  &:last-child {
+    border-bottom: 1px solid var(--panel-rule);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--panel-ink-soft);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 576px) {
+  .cartel__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+// Plate buttons on a blue panel: white plates, blue type; invert on press.
+.cartel .btn-obra {
+  background: var(--panel-ink);
+  color: var(--panel);
+  border-color: var(--panel-ink);
+
+  &:hover {
+    background: var(--celeste);
+    border-color: var(--celeste);
+    color: #0e1a2b;
+  }
+
+  &:active {
+    background: var(--panel);
+    color: var(--panel-ink);
+  }
+}
+
+.cartel .btn-obra--plate {
+  background: transparent;
+  color: var(--panel-ink);
+  border-color: var(--panel-ink);
+}
+
+// Avance de obra: the progress strip every public sign carries.
+.avance {
+  display: grid;
+  gap: 6px;
+}
+
+.avance__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panel-ink-soft);
+
+  span:last-child {
+    color: var(--panel-ink);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.avance__track {
+  height: 14px;
+  background: var(--panel-deep);
+  border: 1px solid var(--panel-rule);
+}
+
+.avance__fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(-45deg, var(--safety) 0 10px, #e0a800 10px 20px);
+  animation-duration: 1.6s;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: forwards;
+}
+
+#progressChevron { animation-name: load1; }
+#progressEssen { animation-name: load2; }
+#progressExxon { animation-name: load3; }
+#progressDev { animation-name: load4; }
+#progressCivil { animation-name: load5; }
+#progressOnc { animation-name: load6; }
+#progressAnyoneAI { animation-name: load7; }
+
+@keyframes load1 { to { width: $progressChevron; } }
+@keyframes load2 { to { width: $progressEssen; } }
+@keyframes load3 { to { width: $progressExxon; } }
+@keyframes load4 { to { width: $progressDev; } }
+@keyframes load5 { to { width: $progressCivil; } }
+@keyframes load6 { to { width: $progressOnc; } }
+@keyframes load7 { to { width: $progressAnyoneAI; } }
