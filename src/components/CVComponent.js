@@ -11,13 +11,13 @@ const CVComponent = ({ forceLang }) => {
     const isSpanish = forceLang ? forceLang === 'es' : contextIsSpanish;
 
     return (
-        <Container className={(darkMode ? 'darkBody' : 'lightBody') + ' divcv'}>
+        <Container as='main' id='main' className={(darkMode ? 'darkBody' : 'lightBody') + ' divcv'}>
 
             {/* ── Header ── */}
             <Row className='cvrow cvHeaderRow'>
                 <Col md={12} className='cvHeader'>
                     <h2 className="cvName">{isSpanish ? 'DARÍO VILLAR' : 'DARIO VILLAR'}</h2>
-                    <h4 className="cvSubtitle">Lead Software Engineer · {isSpanish ? 'Ingeniero Civil' : 'Civil Engineer'}</h4>
+                    <p className="cvSubtitle">Lead Software Engineer · {isSpanish ? 'Ingeniero Civil' : 'Civil Engineer'}</p>
                     <p className="cvLocation">Buenos Aires, Argentina</p>
                 </Col>
             </Row>
@@ -236,8 +236,8 @@ const CVComponent = ({ forceLang }) => {
             </div>
 
             <div className="cvPrintBtn no-print">
-                <button onClick={() => window.print()}>
-                    🖨️ {isSpanish ? 'Imprimir CV' : 'Print CV'}
+                <button type='button' className='btn-obra' onClick={() => window.print()}>
+                    <i className='fas fa-print' aria-hidden='true'></i> {isSpanish ? 'Imprimir CV' : 'Print CV'}
                 </button>
             </div>
 

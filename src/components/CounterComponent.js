@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from 'react'
 
+const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const CounterComponent = ({ countTo }) => {
-    let [count, setCount] = useState(0);
+    const [count, setCount] = useState(() => (prefersReducedMotion() ? countTo : 0));
+
     useEffect(() => {
+        if (prefersReducedMotion()) {
+            setCount(countTo);
+            return undefined;
+        }
         const id = setInterval(() => setCount((oldCount) => oldCount + 1), (500 - countTo) / 2);
 
         return () => {
