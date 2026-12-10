@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import fotoPerfil from '../assets/foto.png';
 import proyectos from '../data/proyectos.json';
 import { LanguageContext } from './languageContext';
+import { PortfolioItemComponent } from './PortfolioItemComponent';
 
 const RECENT_PROJECT_COUNT = 3;
 
@@ -64,11 +65,7 @@ export const HomeComponent = () => {
                 <ul className='recent-list'>
                     {recentProjects.map((proyecto) => (
                         <li key={proyecto.id}>
-                            <Link to='/portfolio' className='recent-item'>
-                                <img src={require(`../assets/screenshots/${proyecto.imagenes.toLowerCase()}1.png`)} alt='' loading='lazy' width='640' height='400' />
-                                <span className='recent-item__title'>{isSpanish ? proyecto.tituloEsp : proyecto.tituloEng}</span>
-                                <span className='recent-item__meta tabular'>{isSpanish ? proyecto.fechaRealizacionEsp : proyecto.fechaRealizacionEng}</span>
-                            </Link>
+                            <PortfolioItemComponent proyecto={proyecto} />
                         </li>
                     ))}
                 </ul>

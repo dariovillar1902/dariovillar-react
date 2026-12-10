@@ -11,6 +11,7 @@ Scope: the public face at `/`, `/sobremi`, `/portfolio`, `/contacto`, `/cv*`. Vi
 Audience: recruiters and engineering peers checking seniority, stack and real work, often on a phone.
 Job: understand who Darío is in one viewport, open real projects, download the CV or write.
 Constraints: all copy, data, links, routes, ES/EN parity, dark/light toggle, print CV kept intact.
+Mobile adaptation (cited): below 576px the render becomes a 104px plate in the sign's top-right corner so the foot band's primary action stays inside a 390x844 first viewport; the contract's stacked render pushed it below the fold.
 Unattended run: no decision page or interview was possible; the assigned direction was built as dealt.
 
 Roll verdicts (fused against the assigned direction; audience identification / product clarity):

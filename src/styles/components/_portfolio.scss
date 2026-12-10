@@ -93,7 +93,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top;
+  object-position: top left;
   border-bottom: var(--frame) solid var(--steel);
   filter: saturate(0.9);
   transition: filter 0.25s var(--ease-out);
