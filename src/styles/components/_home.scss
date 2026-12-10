@@ -1,123 +1,245 @@
-#elementosSuperpuestos {
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none; /* Firefox */
-  -ms-user-select: none; /* IE10+/Edge */
-  user-select: none; /* Standard */
+// Home: one large cartel on two steel posts, then the latest works.
+.home {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
-.otroTexto {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  color: white;
-  font-family: "Montserrat", sans-serif;
-  z-index: 2;
-  text-align: center;
-  font-weight: bold;
-  padding: 10px 0;
-  width: 15em;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  border-radius: 10px;
+.cartel--hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 380px);
+  grid-template-areas:
+    "body render"
+    "foot foot";
 }
 
-canvas {
-  display: block;
-  position: relative !important;
-  z-index: -1 !important;
+.cartel--hero .cartel__body {
+  grid-area: body;
+  padding: var(--space-6) var(--space-5) var(--space-5);
 }
 
-.foto {
-  top: 40%;
+.cartel__name {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(3.25rem, 9vw, 7.5rem);
+  line-height: 0.88;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--panel-ink);
 }
 
-.gradienteTexto {
-  top: 60%;
+.cartel__roles {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 8px solid var(--celeste);
+  width: fit-content;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.linksContacto {
-  top: 70%;
+.cartel--hero .cartel__fields {
+  margin: 0;
+  max-width: 44rem;
 }
 
-.otroTexto {
-  top: 80%;
+.cartel__render {
+  grid-area: render;
+  margin: var(--space-5) var(--space-5) var(--space-5) 0;
+  align-self: center;
+  border: 4px solid var(--panel-ink);
+  background: var(--panel-deep);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
 }
 
-#tsparticles {
-  width: 100%;
-  height: 100%;
+.cartel__foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--panel-deep);
+  border-top: 1px solid var(--panel-rule);
+}
+
+.cartel__social {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-left: auto;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+    color: var(--panel-ink);
+    transition: color 0.18s var(--ease-out);
+
+    &:hover {
+      color: var(--celeste);
+    }
+  }
+}
+
+.cartel__posts {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14%;
+
+  span {
+    width: 18px;
+    height: 56px;
+    background: linear-gradient(90deg, var(--steel-dark), var(--steel) 45%, var(--steel-dark));
+  }
+}
+
+// Recent works
+.home__recent {
+  margin-top: var(--space-6);
+}
+
+.home__recent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 2px solid var(--ink);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+}
+
+.home__more {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recent-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  top: 0;
-  left: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.gradienteTexto {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  font-family: "Montserrat", sans-serif;
-  font-size: 60px;
-  z-index: 2;
-  font-weight: 900;
-  text-align: center;
-  width: 6em;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  letter-spacing: -0.02em;
-  filter: drop-shadow(0 0 32px rgba(89, 72, 213, 0.35));
+.recent-item {
+  display: grid;
+  gap: var(--space-2);
+  text-decoration: none;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--ink);
+    transition: border-color 0.18s var(--ease-out);
+  }
+
+  &:hover img {
+    border-color: var(--panel);
+  }
+
+  &:hover .recent-item__title {
+    text-decoration: underline;
+  }
+}
+
+.recent-item__title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.recent-item__meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .cartel--hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "render"
+      "body"
+      "foot";
+  }
+
+  .cartel__render {
+    margin: var(--space-4) var(--space-4) 0;
+    max-width: 260px;
+  }
+
+  .cartel--hero .cartel__body {
+    padding: var(--space-4);
+  }
+
+  .cartel__foot {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .cartel__social {
+    margin-left: 0;
+  }
+
+  .cartel__posts {
+    display: none;
+  }
+
+  .recent-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 576px) {
-  .gradienteTexto {
-    font-size: 36px;
-    width: 8em;
-  }
-}
-
-.foto {
-  z-index: 2;
-  width: 12em;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  border-radius: 50%;
-  border: 4px solid transparent;
-  background-origin: border-box;
-  box-shadow: 0 0 0 3px rgba(89, 72, 213, 0.5), 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-.linksContacto {
-  background: linear-gradient(90deg, #388697, #5948d5);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  font-family: "Montserrat", sans-serif;
-  font-size: 40px;
-  z-index: 2;
-  font-weight: bolder;
-  text-align: center;
-  position: absolute;
-  transform: translate(-50%, -50%);
-}
-
-@media (max-width: 992px) {
-  #linkedin {
-    left: 43%;
+  .home {
+    padding: var(--space-3) var(--space-3) var(--space-6);
   }
 
-  #github {
-    left: 57%;
-  }
-}
-
-@media (min-width: 992px) {
-  #linkedin {
-    left: 47%;
+  .cartel--hero {
+    grid-template-areas:
+      "body"
+      "foot";
   }
 
-  #github {
-    left: 53%;
+  .cartel__render {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 104px;
+    margin: 0;
+    border-width: 3px;
+  }
+
+  .cartel__name {
+    max-width: calc(100% - 112px);
+  }
+
+  .cartel__roles {
+    margin-bottom: var(--space-4);
+    font-size: 1.05rem;
+  }
+
+  .cartel--hero .cartel__row {
+    padding: 8px 0;
   }
 }
