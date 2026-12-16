@@ -162,6 +162,7 @@ const JobBoardComponent = () => {
                   ? '12 APIs automáticas + Fintech, Oil & Gas, recruiters IT y portales remotos. '
                   : '12 automatic APIs + Fintech, Oil & Gas, IT recruiters & remote boards. '
                 }
+                <a href='/jobs/search'>{isSpanish ? 'Mi búsqueda →' : 'My job search →'}</a>{' · '}
                 <a href='/jobs/relocate'>
                   {isSpanish ? '¿Querés relocalizarte y viajar? Mirá esta página →' : 'Want to relocate and travel? Check this page →'}
                 </a>

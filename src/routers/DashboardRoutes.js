@@ -7,6 +7,7 @@ import { SobreMiComponent } from '../components/SobreMiComponent';
 import CVComponent from '../components/CVComponent';
 import JobBoardComponent from '../components/JobBoardComponent';
 import RelocateJobsComponent from '../components/RelocateJobsComponent';
+import JobSearchComponent from '../components/JobSearchComponent';
 import InterviewComponent from '../components/InterviewComponent';
 import { DarkModeProvider } from '../components/darkModeContext';
 import { LanguageProvider } from '../components/languageContext';
@@ -28,6 +29,7 @@ export const DashboardRoutes = () => {
           <Route path='/contacto' element={<ContactoComponent />} />
           <Route path='/jobs' element={<JobBoardComponent />} />
           <Route path='/jobs/relocate' element={<RelocateJobsComponent />} />
+          <Route path='/jobs/search' element={<JobSearchComponent />} />
           <Route path='/interviews' element={<InterviewComponent />} />
         </Routes>
       </BrowserRouter>
