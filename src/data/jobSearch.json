@@ -1,0 +1,65 @@
+{
+  "updated": "2026-12-16",
+  "goal": "Forward Deployed Engineer, Senior/Lead Full-Stack (.NET + React/Next.js) o AI Engineer. 100% remoto desde Argentina, contractor o empleado, más de USD 5.000 por mes.",
+  "applications": [
+    { "name": "Stantec · Ingeniero civil especialista en IA", "status": "Pendiente de postular", "fit": "Muy alto: geotecnia + IA", "note": "Publicado en agosto y sigue abierto. Presencial. La postulación es en stantec.jobs: revisar Hotmail.", "url": "https://stantec.jobs/" },
+    { "name": "Stantec · Ingeniero Civil Geotécnico", "status": "Pendiente de postular", "fit": "Alto: tesis de la Línea F", "note": "Pide modelos geotécnicos de túneles. Postular al mismo tiempo.", "url": "https://ar.indeed.com/q-stantec-empleos.html" },
+    { "name": "lemon.io", "status": "Completar perfil", "fit": "Alto", "note": "Contractor, avisos de USD 5k a 9k por mes. Falta el texto del perfil y un video de 10 minutos.", "url": "https://me.lemon.io/roles" },
+    { "name": "EPAM · Lead Forward Deployed Engineer", "status": "Para evaluar", "fit": "Rol de lead, con .NET", "note": "Remoto en Argentina.", "url": "https://careers.epam.com/en/vacancy/lead-forward-deployed-engineer-bltbntx3izk85mpqlo2_en" },
+    { "name": "ElevenLabs · Forward Deployed Engineer", "status": "Para evaluar", "fit": "Empresa de IA de primera línea", "note": "Remote-first, con viajes a clientes.", "url": "https://www.workingnomads.com/jobs/forward-deployed-engineer-software-engineer-argentina-elevenlabs" },
+    { "name": "Azumo · Forward Deployed Engineer", "status": "Para evaluar", "fit": "Software, datos o IA", "note": "Remoto en LatAm, publicado el 22 sep.", "url": "https://apply.workable.com/azumo/jobs/view/54D0E87DD4.md" },
+    { "name": "Coderio · FDE / Full Stack", "status": "Para evaluar", "fit": "Desarrollo asistido por IA", "note": "Remoto, contractor.", "url": "https://jobs.lever.co/coderio/96b7ce18-c521-4e4b-a2d6-8835235e69a5" },
+    { "name": "Breakmark · Forward Deployed Engineer", "status": "Para evaluar", "fit": "Integraciones con ERPs", "note": "Remoto en LatAm, abierto hasta el 7 feb 2027.", "url": "https://www.shecodes.io/jobs/forward-deployed-engineer-breakmark-c97190" },
+    { "name": "Silver.dev · Lead Engineering (fintech Serie B)", "status": "Crear perfil y postular", "fit": "Puntaje 8", "note": "USD 67.000 a 78.000 por año. Otros roles full stack llegan a USD 80.000-160.000.", "url": "https://dailyremote.com/remote-company/silver-dev" },
+    { "name": "a16z · Kavak (Senior Software Engineer, 2 avisos) y Jeeves (Application Security)", "status": "Para evaluar", "fit": "Filtro Argentina", "note": "59 avisos con filtro Argentina.", "url": "https://jobs.a16z.com/jobs?locations=country%3Aar" },
+    { "name": "Intermedia IT · búsqueda general", "status": "Cargar CV", "fit": "Remota", "note": "Solo está abierta la búsqueda general Join Us.", "url": "https://intermediait.zohorecruit.com/jobs/Careers/7674240000" },
+    { "name": "HappyRobot · FDE Argentina", "status": "Cerrado", "fit": "Alto", "note": "Cubierto el 12 dic. Los FDE de México y Brasil siguen abiertos.", "url": "https://www.voiceaispace.com/jobs/happyrobot-forward-deployed-engineer-ed5873d1" },
+    { "name": "JBK Argentina · AI-Driven Fullstack", "status": "Cerrado", "fit": "Medio: híbrido", "note": "JBK publica avisos parecidos seguido.", "url": "https://www.devjobsscanner.com/company/jbk-argentina/" },
+    { "name": "JPMorganChase · Lead Software Engineering .NET", "status": "Descartado", "fit": "Puntaje 4", "note": "Híbrida y pide 8 años.", "url": "https://builtin.com/job/lead-software-engineering-net/7445074" },
+    { "name": "Wonderful y McKinsey", "status": "Cerrado", "fit": "", "note": "Los avisos guardados se dieron de baja.", "url": "" },
+    { "name": "The A Career y Webstarted 684", "status": "Descartado", "fit": "", "note": "Sin puestos de software o aviso caído.", "url": "" }
+  ],
+  "drafts": [
+    { "title": "Stantec (español)", "text": "Asunto: Postulación – Ingeniero civil especialista en IA\n\nHola,\n\nMe postulo a la búsqueda de Ingeniero civil especialista en IA. Soy Ingeniero Civil (UTN-FRBA, orientación Geotecnia) y Lead Software Engineer en Chevron, donde lidero un equipo de desarrollo en Argentina, Polonia e India.\n\nCombino las dos áreas que pide el puesto: soy ayudante de Geotecnia en la UTN, mi tesis analizó la extensión de la Línea F del subte, y gané el 1er premio del concurso nacional de la AIE con una app para diseñar fundaciones de hormigón armado (Next.js y .NET 9). En Chevron diseñé un agente de IA con Copilot Studio que redujo cerca de 90% el trabajo manual de análisis financiero.\n\nMe interesaría llevar ese tipo de automatización a proyectos de ingeniería de Stantec. Adjunto mi CV.\n\nGracias, saludos\nDarío Villar" },
+    { "title": "Perfil de lemon.io (inglés)", "text": "Lead Software Engineer with 5+ years building enterprise platforms for Chevron and ExxonMobil with C#/.NET, React/Next.js, TypeScript and Azure. I lead a team across Argentina, Poland and India, and built a Copilot Studio AI agent that cut manual financial-analysis work by about 90%. I am currently migrating a national procurement platform from ASP.NET Framework to .NET 9 and Next.js. AZ-204 certified, C1 English, full overlap with US time zones." }
+  ],
+  "tasks": [
+    { "group": "Postular", "text": "Postular a los dos avisos de Stantec con el borrador y el CV en español." },
+    { "group": "Postular", "text": "Completar el perfil de lemon.io y grabar el video." },
+    { "group": "Postular", "text": "Puntuar en career-ops los 5 avisos de FDE y postular a los 2 mejores." },
+    { "group": "Postular", "text": "Crear el perfil en Silver.dev y postular a Lead Engineering y a los full stack de USD 80.000 o más." },
+    { "group": "Postular", "text": "Pasar a career-ops los avisos de Kavak y Jeeves." },
+    { "group": "Postular", "text": "Cargar el CV en la búsqueda general de Intermedia IT." },
+    { "group": "Buscar", "text": "Filtrar jobs.a16z.com por Remote y tu stack." },
+    { "group": "Buscar", "text": "Buscar startups que levantaron inversión en el último mes y escribirles directo." },
+    { "group": "Buscar", "text": "Probar dreamwork con tu perfil." },
+    { "group": "Buscar", "text": "Revisar los roles FDE de los posts de alangosiker." },
+    { "group": "Buscar", "text": "Usar la lista de empresas que mejor pagan en Argentina como filtro para career-ops." },
+    { "group": "Buscar", "text": "Conectar Indeed o Dice en Claude y pasar los avisos a career-ops." },
+    { "group": "Buscar", "text": "Cargar el CV en el mapa de talentos de Ovidio Energy Consulting, si interesa energía." },
+    { "group": "Visa", "text": "Ver si el sueldo de Chevron llega a USD 60.000 al año y, si llega, completar el formulario de elegibilidad de VanHack." },
+    { "group": "Visa", "text": "Preguntarle a Chevron si te mantendría como remoto desde Canadá con Move to Canada." },
+    { "group": "Visa", "text": "Sumar la guía tech-jobs-with-relocation a la búsqueda de visa." },
+    { "group": "Visibilidad", "text": "Cuando se adjudique la Línea F, publicar en LinkedIn sobre la tesis." }
+  ],
+  "interview": [
+    "Leer los 2 posts de LinkedIn sobre entrevistas de FDE; el trato con clientes es la competencia clave.",
+    "Hacer los cursos gratis de Claude Academy (reemplazan al learning path de FDE para partners).",
+    "Repasar el cheat sheet de entrevistas .NET y las preguntas .NET guardadas en LinkedIn.",
+    "Mirar el ranking de dificultad de entrevistas de Silver.dev antes de postular.",
+    "Repasar los 15 patrones de LeetCode y sincrónico contra asincrónico.",
+    "Revisar el CV con la lista de errores comunes del reclutador.",
+    "Repasar temas de backend senior: SOLID y diseño de sistemas."
+  ],
+  "resources": [
+    { "name": "Bolsa de a16z (remoto)", "url": "https://jobs.a16z.com/?remoteOnly=true" },
+    { "name": "lemon.io", "url": "https://me.lemon.io/roles" },
+    { "name": "Silver.dev", "url": "https://dailyremote.com/remote-company/silver-dev" },
+    { "name": "dreamwork", "url": "https://www.dreamworkhq.com/" },
+    { "name": "The A Career", "url": "https://apply.theacareer.com/" },
+    { "name": "stantec.jobs", "url": "https://stantec.jobs/" },
+    { "name": "VanHack · Move to Canada", "url": "https://vanhack.com/movetocanada" },
+    { "name": "Empleos tech con relocación", "url": "https://github.com/AndrewStetsenko/tech-jobs-with-relocation" },
+    { "name": "career-ops (buscador open source)", "url": "https://github.com/santifer/career-ops" }
+  ]
+}
