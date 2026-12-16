@@ -1,43 +1,46 @@
 import React, { useContext, useState } from 'react';
-import { Image } from 'react-bootstrap'
 import { LanguageContext } from './languageContext';
 import { PortfolioItemModalComponent } from './PortfolioItemModalComponent';
 
-export const PortfolioItemComponent = ({ index, proyecto }) => {
+export const PortfolioItemComponent = ({ proyecto }) => {
     const { isSpanish } = useContext(LanguageContext);
-    const [showInfo, setShowInfo] = useState(false);
     const [showModal, setShowModal] = useState(false);
-    const modalId = "#modal" + proyecto.imagenes;
-    const handleClose = () => {
-        setShowModal(false);
-    }
+    const titulo = isSpanish ? proyecto.tituloEsp : proyecto.tituloEng;
 
     return (
         <>
-            <div className='containerImagen'
-                onMouseOver={() => setShowInfo(true)}
-                onMouseOut={() => setShowInfo(false)}
-            >
-                <Image
+            <button type='button' className='obra' onClick={() => setShowModal(true)} aria-haspopup='dialog'>
+                <img
                     src={require(`../assets/screenshots/${proyecto.imagenes.toLowerCase()}1.png`)}
-                    className={showInfo
-                        ? 'filterClassName vistaPrevia animate__animated animate__fadeInDown'
-                        : 'vistaPrevia animate__animated animate__fadeInDown'}
-                    alt={isSpanish ? proyecto.tituloEsp : proyecto.tituloEng} />
-
-                <h6 className={showInfo
-                    ? 'visibleInfo tituloProyecto'
-                    : 'tituloProyecto'}> {isSpanish ? proyecto.tituloEsp : proyecto.tituloEng} </h6>
-                <button className={showInfo
-                    ? 'visibleInfo verMasModal redButton'
-                    : 'verMasModal redButton'} data-bs-toggle="modal" data-bs-target={modalId} onClick={() => setShowModal(true)}>{isSpanish ? "Ver este Proyecto" : "Watch this Project"} </button>
-            </div>
+                    className='obra__render'
+                    alt=''
+                    loading='lazy'
+                    width='640'
+                    height='400' />
+                <span className='obra__title'>{titulo}</span>
+                <span className='obra__fields'>
+                    <span className='obra__row'>
+                        <span className='obra__label'>{isSpanish ? 'Fecha' : 'Date'}</span>
+                        <span className='tabular'>{isSpanish ? proyecto.fechaRealizacionEsp : proyecto.fechaRealizacionEng}</span>
+                    </span>
+                    <span className='obra__row'>
+                        <span className='obra__label'>{isSpanish ? 'Plazo' : 'Duration'}</span>
+                        <span className='tabular'>{isSpanish ? proyecto.duracionEsp : proyecto.duracionEng}</span>
+                    </span>
+                    <span className='obra__row'>
+                        <span className='obra__label'>Stack</span>
+                        <span>{proyecto.tecnologiasUtilizadas.join(' · ')}</span>
+                    </span>
+                </span>
+                <span className='obra__action'>
+                    {isSpanish ? 'Ver este proyecto' : 'Watch this project'}
+                    <i className='fas fa-arrow-right' aria-hidden='true'></i>
+                </span>
+            </button>
             <PortfolioItemModalComponent
-                key={index}
                 proyecto={proyecto}
                 showModal={showModal}
-                handleClose={handleClose} />
+                handleClose={() => setShowModal(false)} />
         </>
-
     )
 }

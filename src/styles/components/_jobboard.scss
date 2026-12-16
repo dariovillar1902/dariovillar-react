@@ -4,7 +4,7 @@
 .jb-container {
   min-height: 100vh;
   padding: 40px 5% 80px;
-  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-family: var(--font-text);
 }
 
 .jb-dark {
@@ -31,14 +31,11 @@
 .jb-title {
   font-size: 2rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #388697, #5948d5);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink);
   margin: 0;
 
   i {
-    -webkit-text-fill-color: #5948d5;
+    color: #5948d5;
   }
 }
 
@@ -250,10 +247,7 @@
 .jb-stat-number {
   font-size: 1.6rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #388697, #5948d5);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink);
 }
 
 .jb-stat-label {

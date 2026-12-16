@@ -7,8 +7,8 @@ const CVWorkComponent = ({ titulo, empresa, fecha, items, stack, isLastEntry }) 
             <Col md={12} className={!isLastEntry ? 'filaabajo' : ''}>
                 <div className='workTitle'>
                     <div className='workTitleLeft'>
-                        <span className='workIcon'>❖</span>
-                        <h5 className="titulo workJobTitle">{titulo}</h5>
+                        <span className='workIcon' aria-hidden='true'></span>
+                        <h4 className="titulo workJobTitle">{titulo}</h4>
                         <span className="cvtext workEmpresa">, {empresa}</span>
                     </div>
                     <span className="cvtext workFecha">{fecha}</span>

@@ -1,4 +1,12 @@
 // ─── Layout ────────────────────────────────────────────────────────────────
+:root {
+  --cv-accent: #1c3f94;
+}
+
+:root[data-theme="dark"] {
+  --cv-accent: #8fbcea;
+}
+
 .divcv {
   padding: 40px 24px;
   max-width: 860px;
@@ -16,10 +24,10 @@
 }
 
 .cvName {
-  font-family: "Montserrat", sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 4px;
   background: none !important;
@@ -28,7 +36,7 @@
 }
 
 .cvSubtitle {
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -67,7 +75,7 @@
 
 // ─── Section Titles (matches reference: shaded background, centered caps) ──
 .cvSectionTitle {
-  font-family: "Montserrat", sans-serif !important;
+  font-family: var(--font-display) !important;
   font-size: 0.78rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -120,17 +128,21 @@
 }
 
 .workIcon {
-  color: #388697;
-  font-size: 0.8rem;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  color: var(--cv-accent);
+  align-self: center;
   flex-shrink: 0;
-  margin-right: 2px;
+  margin-right: 4px;
 }
 
-h5.workJobTitle {
-  font-family: "Open Sans", sans-serif !important;
+h4.workJobTitle {
+  font-family: var(--font-text) !important;
   font-size: 0.88rem !important;
   font-weight: 700 !important;
-  color: #197278 !important;
+  color: var(--cv-accent) !important;
   margin: 0 !important;
   white-space: nowrap;
   text-align: left !important;
@@ -159,7 +171,7 @@ h5.workJobTitle {
   padding-left: 1.4em;
 
   li {
-    font-family: "Lora", serif;
+    font-family: var(--font-text);
     font-size: 0.84rem;
     line-height: 1.6;
     margin-bottom: 3px;
@@ -167,14 +179,14 @@ h5.workJobTitle {
 }
 
 .stackText {
-  font-family: "Lora", serif;
+  font-family: var(--font-text);
   font-size: 0.78rem;
   opacity: 0.7;
   margin: 4px 0 0 !important;
   padding-left: 0;
 
   strong {
-    font-family: "Open Sans", sans-serif;
+    font-family: var(--font-text);
     font-size: 0.78rem;
   }
 }
@@ -193,12 +205,12 @@ h5.workJobTitle {
   }
 }
 
-h6.workJobTitle {
+h4.workJobTitle--course {
   font-size: 0.82rem !important;
 }
 
 .textoCurso {
-  font-family: "Lora", serif !important;
+  font-family: var(--font-text) !important;
   font-size: 0.75rem !important;
   opacity: 0.65 !important;
   margin: 1px 0 4px !important;
@@ -227,9 +239,9 @@ h6.workJobTitle {
 }
 
 .cvSkillLabel {
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--font-text);
   font-weight: 700;
-  color: #197278;
+  color: var(--cv-accent);
   min-width: 110px;
   flex-shrink: 0;
   font-size: 0.78rem;
@@ -238,7 +250,7 @@ h6.workJobTitle {
 }
 
 .cvSkillValue {
-  font-family: "Lora", serif;
+  font-family: var(--font-text);
   opacity: 0.85;
   line-height: 1.4;
 }
@@ -255,11 +267,10 @@ h6.workJobTitle {
 .whiteText { color: #fbfbff !important; }
 
 .cvtext {
-  font-family: "Lora", serif;
+  font-family: var(--font-text);
 }
 
-h4.titulo,
-h5.titulo {
+h4.titulo {
   margin: 0 !important;
 }
 
@@ -303,7 +314,7 @@ h6 {
     font-size: 0.62rem;
     opacity: 0.35;
     padding: 0 10px;
-    font-family: "Open Sans", sans-serif;
+    font-family: var(--font-text);
     letter-spacing: 0.12em;
   }
 }
@@ -312,25 +323,6 @@ h6 {
 .cvPrintBtn {
   text-align: center;
   margin: 28px 0 12px;
-
-  button {
-    padding: 9px 26px;
-    font-family: "Open Sans", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    border: 1.5px solid #197278;
-    background: transparent;
-    color: #197278;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.2s, color 0.2s;
-
-    &:hover {
-      background: #197278;
-      color: white;
-    }
-  }
 }
 
 // ─── Print / A4 ────────────────────────────────────────────────────────────
@@ -431,8 +423,8 @@ h6 {
     margin-bottom: 1px;
   }
 
-  .cvSkillLabel { color: #197278 !important; min-width: 170px; white-space: nowrap; font-size: 0.7rem; }
-  .workIcon { color: #197278 !important; }
-  h5.workJobTitle { color: #197278 !important; }
+  .cvSkillLabel { color: #1c3f94 !important; min-width: 170px; white-space: nowrap; font-size: 0.7rem; }
+  .workIcon { color: #1c3f94 !important; }
+  h4.workJobTitle { color: #1c3f94 !important; }
   .cvLanguages { font-size: 0.8rem; }
 }

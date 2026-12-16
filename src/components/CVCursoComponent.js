@@ -7,8 +7,8 @@ const CVCursoComponent = ({ titulo, issuer, fecha, horas, stack }) => {
         <div className='divCurso'>
             <div className='workTitle'>
                 <div className='workTitleLeft'>
-                    <span className='workIcon'>❖</span>
-                    <h6 className="titulo workJobTitle">{titulo}</h6>
+                    <span className='workIcon' aria-hidden='true'></span>
+                    <h4 className="titulo workJobTitle workJobTitle--course">{titulo}</h4>
                     <span className="cvtext workEmpresa">, {issuer}</span>
                 </div>
                 <span className="cvtext workFecha">{fecha}{horas ? ` · ${horas}h` : ''}</span>

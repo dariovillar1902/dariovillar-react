@@ -1,89 +1,38 @@
-import React, { useContext, useRef, useState } from 'react';
-import { Row, Col, Tooltip, Overlay } from 'react-bootstrap';
+import React, { useContext } from 'react';
 import CounterComponent from './CounterComponent';
-import { DarkModeContext } from './darkModeContext';
 import { LanguageContext } from './languageContext';
 
-export const SobreMiDetalleComponent = ({ index, item }) => {
-    const { darkMode } = useContext(DarkModeContext);
+export const SobreMiDetalleComponent = ({ item }) => {
     const { isSpanish } = useContext(LanguageContext);
-    const [show1, setShow1] = useState(false);
-    const target1 = useRef(null);
 
     return (
-        <Row>
-            {(item.id && item.id % 2 === 0) ?
-                <>
-                    <Col md={5} className='divProgreso'>
-                        <Overlay target={target1.current} show={show1} placement="top">
-                            {(props) => (
-                                <Tooltip id="overlay-example" {...props} style={{ position: 'absolute', ...props.style }} >
-                                    {item.progreso}
-                                </Tooltip>
-                            )}
-                        </Overlay>
-                        <div className={(darkMode ? 'darkProgress' : 'lightProgress') + ' progress'} ref={target1} onMouseEnter={() => setShow1(!show1)} onMouseLeave={() => setShow1(!show1)}>
-                            <div className={'progress-value ' + (darkMode ? 'darkProgressValue' : 'lightProgressValue')} id={item.idProgreso}></div>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'center' }}>
-                            {item.botones && item.botones.map((boton, index) => {
-                                return (
-                                    <div key={index}>
-                                        <button className="verMas"><a href={boton.link} className='verMasLink' id="botonCertificados"> {isSpanish ? boton.textoEsp : boton.textoEng}  </a></button>
-                                    </div>
-                                )
-                            }
-                            )}
-                        </div>
-                    </Col>
-                    <Col md={5} style={{ textAlign: 'right' }}>
-                        {item.counters && item.counters.map((counter, index) => {
-                            return (
-                                <div key={index}>
-                                    <h3><CounterComponent countTo={counter.countTo} />{counter.cuentaDe}</h3>
-                                    <p className='textoClaro' id="descripcionCursos"> {isSpanish ? counter.textoEsp : counter.textoEng}  </p>
-                                </div>
-                            )
-                        }
-                        )}
-                    </Col>
-                </> :
-                <>
-                    <Col md={5}>
-                        {item.counters && item.counters.map((counter, index) => {
-                            return (
-                                <div key={index}>
-                                    <h3><CounterComponent countTo={counter.countTo} />{counter.cuentaDe}</h3>
-                                    <p className='textoClaro' id="descripcionCursos"> {isSpanish ? counter.textoEsp : counter.textoEng}  </p>
-                                </div>
-                            )
-                        }
-                        )}
-                    </Col>
-                    <Col md={5} className='divProgreso'>
-                        <Overlay target={target1.current} show={show1} placement="top">
-                            {(props) => (
-                                <Tooltip id="overlay-example" {...props} style={{ position: 'absolute', ...props.style }} >
-                                    {item.progreso}
-                                </Tooltip>
-                            )}
-                        </Overlay>
-                        <div className={(darkMode ? 'darkProgress' : 'lightProgress') + ' progress'} ref={target1} onMouseEnter={() => setShow1(!show1)} onMouseLeave={() => setShow1(!show1)}>
-                            <div className={'progress-value ' + (darkMode ? 'darkProgressValue' : 'lightProgressValue')} id={item.idProgreso}></div>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'center' }}>
-                            {item.botones && item.botones.map((boton, index) => {
-                                return (
-                                    <div key={index}>
-                                        <button className="verMas"><a href={boton.link} className='verMasLink' id="botonCertificados"> {isSpanish ? boton.textoEsp : boton.textoEng}  </a></button>
-                                    </div>
-                                )
-                            }
-                            )}
-                        </div>
-                    </Col>
-                </>
-            }
-        </Row>
+        <div className='cartel sheet__ficha'>
+            <dl className='sheet__fields'>
+                {item.counters && item.counters.map((counter) => (
+                    <div className='cartel__row' key={counter.textoEng}>
+                        <dt>{isSpanish ? counter.textoEsp : counter.textoEng}</dt>
+                        <dd className='sheet__figure'><CounterComponent countTo={counter.countTo} />{counter.cuentaDe}</dd>
+                    </div>
+                ))}
+            </dl>
+            <div className='avance'>
+                <div className='avance__label'>
+                    <span>{isSpanish ? 'Avance' : 'Progress'}</span>
+                    <span>{item.progreso}</span>
+                </div>
+                <div className='avance__track' aria-hidden='true'>
+                    <div className='avance__fill' id={item.idProgreso}></div>
+                </div>
+            </div>
+            {item.botones && (
+                <div className='sheet__actions'>
+                    {item.botones.map((boton) => (
+                        <a key={boton.link + boton.textoEng} href={boton.link} className='btn-obra'>
+                            {isSpanish ? boton.textoEsp : boton.textoEng}
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
     )
 }
