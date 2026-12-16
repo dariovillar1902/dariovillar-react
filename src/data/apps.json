@@ -1,0 +1,7 @@
+[
+    { "nombre": "LinkVault", "esp": "Guarda links de la web y redes, sugiere etiquetas y avisa cuando uno deja de funcionar.", "eng": "Saves links from the web and social media, suggests tags and flags dead ones.", "link": "https://linkvault-tan.vercel.app/" },
+    { "nombre": "Fitness Pro", "esp": "Plan diario de comidas, métricas y entrenamiento a partir de tu historial.", "eng": "Daily meals, metrics and training plan based on your history.", "link": "https://meal-prep-app-puce.vercel.app/" },
+    { "nombre": "Wishly", "esp": "Listas de regalos compartidas para grupos de amigos o familia.", "eng": "Shared gift lists for groups of friends or family.", "link": "https://wishly-red.vercel.app/" },
+    { "nombre": "Cálculo Bases AIE", "esp": "Calcula bases de hormigón a partir de cargas y módulo de balasto.", "eng": "Sizes concrete footings from loads and subgrade modulus.", "link": "https://calculo-bases-aie.vercel.app/" },
+    { "nombre": "Simulacro de Parcial", "esp": "Simulacros de parciales de Ingeniería Civil, por año y materia.", "eng": "Civil Engineering mock exams, by year and subject.", "link": "https://simulacroparciales.vercel.app/" }
+]
