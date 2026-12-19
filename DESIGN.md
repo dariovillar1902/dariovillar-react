@@ -183,6 +183,8 @@ The world was built as a replacement for the previous teal-to-violet gradient de
 
 Scope: this system covers the public portfolio routes `/`, `/sobremi`, `/portfolio`, `/contacto` and `/cv*`. The private tools `/jobs`, `/jobs/relocate` and `/interviews` keep their own older styling (rounded cards, violet shadows in `_jobboard.scss`, `_interview.scss`) and are outside this world; do not port either system into the other without a deliberate decision.
 
+**The Home Truss.** The home page carries one interactive element: a structural truss (`src/components/truss`) behind the page and across the face of the hero cartel. The pointer deforms it, a click drops a load, and stressed bars turn safety yellow (it is live). With reduced motion it is a still drawing.
+
 **Key Characteristics:**
 - Obra-blue enamel panels (cartel) on a concrete ground, in both themes.
 - Galvanised steel frame (6px) and corner bolts on every sign.

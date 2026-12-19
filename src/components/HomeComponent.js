@@ -4,6 +4,7 @@ import fotoPerfil from '../assets/foto.png';
 import proyectos from '../data/proyectos.json';
 import { LanguageContext } from './languageContext';
 import { PortfolioItemComponent } from './PortfolioItemComponent';
+import { TrussBackground } from './truss/TrussBackground';
 
 const RECENT_PROJECT_COUNT = 3;
 
@@ -24,8 +25,10 @@ export const HomeComponent = () => {
 
     return (
         <main id='main' className='home'>
+            <TrussBackground />
             <section className='home__site' aria-labelledby='home-name'>
                 <div className='cartel cartel--hero'>
+                    <TrussBackground tone='panel' />
                     <div className='cartel__body'>
                         <h1 id='home-name' className='cartel__name' translate='no'>Darío Villar</h1>
                         <p className='cartel__roles'>
