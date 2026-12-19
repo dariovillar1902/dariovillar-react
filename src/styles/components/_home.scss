@@ -236,3 +236,29 @@
     border-top: 1px solid var(--panel-rule);
   }
 }
+
+// Reticulado interactivo: en la página y dentro del cartel; no intercepta clics.
+.home,
+.home .cartel--hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.truss {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.truss--ground {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.truss--panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
