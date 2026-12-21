@@ -19,7 +19,7 @@
     "generate-pdfs": "node scripts/generate-pdfs.js"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^13.4.0",
     "ws": "^7.5.13"
   },
