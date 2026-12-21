@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "fira code",
+        "createdAt": "2026-12-19T20:04:21.601Z",
+        "reason": "agent: DESIGN.md scopes /jobs and /interviews (private tools) outside this design system; monospace for code"
+      }
+    ]
+  }
+}
