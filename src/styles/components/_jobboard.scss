@@ -801,9 +801,9 @@
   opacity: 0.7;
   margin: 10px 0;
   padding: 10px 14px;
-  border-left: 3px solid #5948d5;
+  border: 1px solid rgba(89, 72, 213, 0.35);
   background: rgba(89, 72, 213, 0.06);
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
 
   i {
     color: #5948d5;
