@@ -45,7 +45,7 @@ export const HomeComponent = () => {
                         </dl>
                     </div>
                     <figure className='cartel__render'>
-                        <img src={fotoPerfil} alt={isSpanish ? 'Retrato de Darío Villar' : 'Portrait of Darío Villar'} width='442' height='442' fetchpriority='high' />
+                        <img src={fotoPerfil} alt={isSpanish ? 'Retrato de Darío Villar' : 'Portrait of Darío Villar'} width='442' height='442' fetchPriority='high' />
                     </figure>
                     <nav className='cartel__foot' aria-label={isSpanish ? 'Accesos' : 'Shortcuts'}>
                         <Link className='btn-obra' to='/portfolio'>{isSpanish ? 'Ver portfolio' : 'See portfolio'}</Link>
