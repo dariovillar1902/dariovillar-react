@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import fotoPerfil from '../assets/foto.png';
+import fotoPerfil from '../assets/foto.webp';
 import proyectos from '../data/proyectos.json';
 import { LanguageContext } from './languageContext';
 import { PortfolioItemComponent } from './PortfolioItemComponent';

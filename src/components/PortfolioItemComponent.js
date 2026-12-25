@@ -1,17 +1,27 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import { LanguageContext } from './languageContext';
 import { PortfolioItemModalComponent } from './PortfolioItemModalComponent';
+import { useProjectSheet } from './useProjectSheet';
 
-export const PortfolioItemComponent = ({ proyecto }) => {
+// Card widths: the featured card spans the column and gives the render 3/5 of it.
+const SIZES = '(min-width: 900px) 380px, 100vw';
+const FEATURED_SIZES = '(min-width: 900px) 700px, 100vw';
+
+export const PortfolioItemComponent = ({ proyecto, featured = false }) => {
     const { isSpanish } = useContext(LanguageContext);
-    const [showModal, setShowModal] = useState(false);
+    const slug = proyecto.imagenes.toLowerCase();
+    const thumb = require(`../assets/screenshots/${slug}1.thumb.webp`);
+    const full = require(`../assets/screenshots/${slug}1.webp`);
+    const { isOpen, open, close, shareUrl } = useProjectSheet(slug);
     const titulo = isSpanish ? proyecto.tituloEsp : proyecto.tituloEng;
 
     return (
         <>
-            <button type='button' className='obra' onClick={() => setShowModal(true)} aria-haspopup='dialog'>
+            <button type='button' className='obra' onClick={open} aria-haspopup='dialog'>
                 <img
-                    src={require(`../assets/screenshots/${proyecto.imagenes.toLowerCase()}1.png`)}
+                    src={thumb}
+                    srcSet={`${thumb} 800w, ${full} 1400w`}
+                    sizes={featured ? FEATURED_SIZES : SIZES}
                     className='obra__render'
                     alt=''
                     loading='lazy'
@@ -39,8 +49,9 @@ export const PortfolioItemComponent = ({ proyecto }) => {
             </button>
             <PortfolioItemModalComponent
                 proyecto={proyecto}
-                showModal={showModal}
-                handleClose={() => setShowModal(false)} />
+                showModal={isOpen}
+                handleClose={close}
+                shareUrl={shareUrl} />
         </>
     )
 }

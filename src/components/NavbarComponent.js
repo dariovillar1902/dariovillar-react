@@ -1,17 +1,24 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { Navbar, Nav } from 'react-bootstrap';
 import logo from '../assets/favicon.png';
 import { DarkModeComponent } from './DarkModeComponent';
 import { LanguageComponent } from './LanguageComponent';
 import { LanguageContext } from './languageContext';
 
-const isCurrent = (href) => {
-    const path = window.location.pathname.replace(/\/$/, '') || '/';
-    return href === '/' ? path === '/' : path.startsWith(href);
-};
-
 export const NavbarComponent = () => {
     const { isSpanish } = useContext(LanguageContext);
+    const { pathname } = useLocation();
+    const navigationType = useNavigationType();
+    const [expanded, setExpanded] = useState(false);
+    const path = pathname.replace(/\/$/, '') || '/';
+    const isCurrent = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+
+    // A new page starts at the top with the menu closed; back and forward keep their place.
+    useEffect(() => {
+        setExpanded(false);
+        if (navigationType === 'PUSH') window.scrollTo(0, 0);
+    }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
     const links = [
         { href: '/', label: isSpanish ? 'Inicio' : 'Home' },
         { href: '/sobremi', label: isSpanish ? 'Sobre mí' : 'About me' },
@@ -23,8 +30,8 @@ export const NavbarComponent = () => {
     return (
         <header className='site-bar no-print'>
             <a className='skip-link' href='#main'>{isSpanish ? 'Saltar al contenido' : 'Skip to content'}</a>
-            <Navbar expand='lg' className='site-nav'>
-                <Navbar.Brand href='/' className='site-brand'>
+            <Navbar expand='lg' className='site-nav' expanded={expanded} onToggle={setExpanded}>
+                <Navbar.Brand as={Link} to='/' className='site-brand'>
                     <img src={logo} className='site-brand__mark' alt='' width='28' height='28' />
                     <span translate='no'>Darío Villar</span>
                 </Navbar.Brand>
@@ -33,7 +40,7 @@ export const NavbarComponent = () => {
                     <Nav as='ul' className='site-nav__links'>
                         {links.map(({ href, label }) => (
                             <li key={href}>
-                                <Nav.Link href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</Nav.Link>
+                                <Nav.Link as={Link} to={href} onClick={() => setExpanded(false)} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</Nav.Link>
                             </li>
                         ))}
                     </Nav>
