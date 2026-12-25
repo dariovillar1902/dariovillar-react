@@ -1,17 +1,19 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { HomeComponent } from '../components/HomeComponent';
 import { NavbarComponent } from '../components/NavbarComponent';
 import { PortfolioComponent } from '../components/PortfolioComponent';
 import { SobreMiComponent } from '../components/SobreMiComponent';
 import CVComponent from '../components/CVComponent';
-import JobBoardComponent from '../components/JobBoardComponent';
-import RelocateJobsComponent from '../components/RelocateJobsComponent';
-import JobSearchComponent from '../components/JobSearchComponent';
-import InterviewComponent from '../components/InterviewComponent';
 import { DarkModeProvider } from '../components/darkModeContext';
 import { LanguageProvider } from '../components/languageContext';
 import { ContactoComponent } from '../components/ContactoComponent';
+
+// Private tools: their code is downloaded only on their own routes.
+const JobBoardComponent = lazy(() => import('../components/JobBoardComponent'));
+const RelocateJobsComponent = lazy(() => import('../components/RelocateJobsComponent'));
+const JobSearchComponent = lazy(() => import('../components/JobSearchComponent'));
+const InterviewComponent = lazy(() => import('../components/InterviewComponent'));
 
 export const DashboardRoutes = () => {
 
@@ -19,6 +21,7 @@ export const DashboardRoutes = () => {
     <LanguageProvider>
       <NavbarComponent />
       <BrowserRouter>
+        <Suspense fallback={<main id='main' className='page' aria-busy='true' />}>
         <Routes>
           <Route path="/" element={<HomeComponent />} />
           <Route path="/sobremi" element={<SobreMiComponent />} />
@@ -32,6 +35,7 @@ export const DashboardRoutes = () => {
           <Route path='/jobs/search' element={<JobSearchComponent />} />
           <Route path='/interviews' element={<InterviewComponent />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </LanguageProvider>
   </DarkModeProvider>;

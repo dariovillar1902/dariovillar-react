@@ -68,3 +68,12 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Agregar un proyecto al portfolio
+
+1. Sumar la entrada en `src/data/proyectos.json`. `imagenes` define el nombre corto (`Wordle` → `wordle`).
+2. Guardar las capturas como `src/assets/screenshots/<nombre>1.webp`, `<nombre>2.webp`, con hasta 1400 px de ancho.
+3. Guardar la miniatura `<nombre>1.thumb.webp`, de 800 px de ancho. Sin ella, `/portfolio` no se dibuja.
+4. Listar las capturas en `src/assets/screenshots/index.js` y en `PortfolioItemModalComponent.js`.
+
+El link de cada ficha es `/portfolio?obra=<nombre>` y el de cada filtro, `/portfolio?stack=<id>` (ids en `src/data/stackFilters.js`).

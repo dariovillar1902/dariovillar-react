@@ -1,17 +1,19 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import { LanguageContext } from './languageContext';
 import { PortfolioItemModalComponent } from './PortfolioItemModalComponent';
+import { useProjectSheet } from './useProjectSheet';
 
 export const PortfolioItemComponent = ({ proyecto }) => {
     const { isSpanish } = useContext(LanguageContext);
-    const [showModal, setShowModal] = useState(false);
+    const slug = proyecto.imagenes.toLowerCase();
+    const { isOpen, open, close, shareUrl } = useProjectSheet(slug);
     const titulo = isSpanish ? proyecto.tituloEsp : proyecto.tituloEng;
 
     return (
         <>
-            <button type='button' className='obra' onClick={() => setShowModal(true)} aria-haspopup='dialog'>
+            <button type='button' className='obra' onClick={open} aria-haspopup='dialog'>
                 <img
-                    src={require(`../assets/screenshots/${proyecto.imagenes.toLowerCase()}1.png`)}
+                    src={require(`../assets/screenshots/${slug}1.thumb.webp`)}
                     className='obra__render'
                     alt=''
                     loading='lazy'
@@ -39,8 +41,9 @@ export const PortfolioItemComponent = ({ proyecto }) => {
             </button>
             <PortfolioItemModalComponent
                 proyecto={proyecto}
-                showModal={showModal}
-                handleClose={() => setShowModal(false)} />
+                showModal={isOpen}
+                handleClose={close}
+                shareUrl={shareUrl} />
         </>
     )
 }

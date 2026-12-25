@@ -2,8 +2,9 @@ import React, { useContext } from 'react';
 import { Image, Modal, Carousel } from 'react-bootstrap'
 import { WordleImages, ViajesImages, FacultadImages, HelplabImages, CAHImages, QWQImages, ArgImages, DarioVillarImages, SyzygyImages, NextPlanImages, EssenImages, OncImages, ConeicImages, MagaliImages } from '../assets/screenshots';
 import { LanguageContext } from './languageContext';
+import { CopyLinkComponent } from './CopyLinkComponent';
 
-export const PortfolioItemModalComponent = ({ proyecto, showModal, handleClose }) => {
+export const PortfolioItemModalComponent = ({ proyecto, showModal, handleClose, shareUrl }) => {
     const { isSpanish } = useContext(LanguageContext);
     const images = {
         Wordle: WordleImages,
@@ -60,10 +61,6 @@ export const PortfolioItemModalComponent = ({ proyecto, showModal, handleClose }
                         )}
                     </dl>
                     <div className='obra-modal__text'>
-                        <p>{isSpanish ? proyecto.descripcionEsp : proyecto.descripcionEng}</p>
-                        {(proyecto.mejorasEsp && proyecto.mejorasEsp !== '') && (
-                            <p><strong>{isSpanish ? 'Proyecto: ' : 'Project: '}</strong>{isSpanish ? proyecto.mejorasEsp : proyecto.mejorasEng}</p>
-                        )}
                         <div className='obra-modal__actions'>
                             {proyecto.pageLink && (
                                 <a className='btn-obra' href={proyecto.pageLink}>
@@ -77,12 +74,12 @@ export const PortfolioItemModalComponent = ({ proyecto, showModal, handleClose }
                                     {isSpanish ? 'Ver en GitHub' : 'Watch on GitHub'}
                                 </a>
                             )}
-                            {(!proyecto.pageLink && !proyecto.gitHubLink) && (
-                                <button type='button' className='btn-obra' onClick={handleClose}>
-                                    {isSpanish ? 'Volver' : 'Go back'}
-                                </button>
-                            )}
+                            <CopyLinkComponent url={shareUrl} />
                         </div>
+                        <p>{isSpanish ? proyecto.descripcionEsp : proyecto.descripcionEng}</p>
+                        {(proyecto.mejorasEsp && proyecto.mejorasEsp !== '') && (
+                            <p><strong>{isSpanish ? 'Proyecto: ' : 'Project: '}</strong>{isSpanish ? proyecto.mejorasEsp : proyecto.mejorasEng}</p>
+                        )}
                     </div>
                 </div>
             </Modal.Body>

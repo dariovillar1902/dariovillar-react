@@ -91,6 +91,7 @@
 .obra__render {
   display: block;
   width: 100%;
+  height: auto; // the height attribute only reserves space
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top left;
@@ -146,6 +147,39 @@
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+// ─── Stack filter: square plates, pressed one fills ink ──────────────────
+.stack-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+}
+
+.stack-filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  .bar-control {
+    min-height: 44px;
+  }
+}
+
+.stack-filter__count {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.stack-filter__status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
 // ─── Project modal ─────────────────────────────────────────────────────────
@@ -245,7 +279,35 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+// Without the clipboard, the address is offered as selectable text.
+.obra-modal__url {
+  display: block;
+  width: 100%;
+  margin: var(--space-2) 0 0;
+  font-size: 1rem; // under 16px, iOS zooms in when the field is focused
+
+  label {
+    display: block;
+  }
+
+  &:empty {
+    margin: 0;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: var(--space-1);
+    padding: 10px 12px;
+    background: #fff;
+    color: #0e1a2b;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+  }
 }
 
 @media (max-width: 760px) {

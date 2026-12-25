@@ -63,7 +63,7 @@ developer portfolio cannot claim. The About copy states the goal of combining bo
 
 ## Evidence on Hand
 
-- Portrait: `src/assets/foto.png`. Section photos: `fotochevron.jpg`, `fotoconst.jpg`,
+- Portrait: `src/assets/foto.webp`. Section photos: `fotochevron.jpg`, `fotoconst.jpg`,
   `fotodev.jpg`, `fotoessen.jpg`, `fotoexxon.jpg`, `fotooncjgm.jpg`.
 - Project screenshots: `src/assets/screenshots/*` (3–7 per project).
 - CV PDFs (ES/EN), certificate PDFs under `public/certificates/`, `public/comprobante.pdf`
