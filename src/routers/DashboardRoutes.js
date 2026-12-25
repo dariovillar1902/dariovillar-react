@@ -8,6 +8,7 @@ import CVComponent from '../components/CVComponent';
 import { DarkModeProvider } from '../components/darkModeContext';
 import { LanguageProvider } from '../components/languageContext';
 import { ContactoComponent } from '../components/ContactoComponent';
+import { RouteBoundary } from '../components/ErrorBoundary';
 
 // Private tools: their code is downloaded only on their own routes.
 const JobBoardComponent = lazy(() => import('../components/JobBoardComponent'));
@@ -19,8 +20,9 @@ export const DashboardRoutes = () => {
 
   return <DarkModeProvider>
     <LanguageProvider>
-      <NavbarComponent />
       <BrowserRouter>
+        <NavbarComponent />
+        <RouteBoundary>
         <Suspense fallback={<main id='main' className='page' aria-busy='true' />}>
         <Routes>
           <Route path="/" element={<HomeComponent />} />
@@ -36,6 +38,7 @@ export const DashboardRoutes = () => {
           <Route path='/interviews' element={<InterviewComponent />} />
         </Routes>
         </Suspense>
+        </RouteBoundary>
       </BrowserRouter>
     </LanguageProvider>
   </DarkModeProvider>;

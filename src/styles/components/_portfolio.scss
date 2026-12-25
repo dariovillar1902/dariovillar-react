@@ -222,7 +222,14 @@
 .obra-modal__carousel {
   background: #0e1a2b;
 
+  // Indicators sit under the render so they never cover it.
+  display: flex;
+  flex-direction: column;
+
+  // A fixed ratio keeps the text below still while captures load or change.
   img {
+    height: auto;
+    aspect-ratio: 16 / 10;
     max-height: 70vh;
     object-fit: contain;
   }
@@ -239,6 +246,13 @@
     background-size: 55%;
     width: 44px;
     height: 44px;
+  }
+
+  .carousel-indicators {
+    position: static;
+    order: 1;
+    margin: 0;
+    padding: var(--space-1) 0;
   }
 
   .carousel-indicators [data-bs-target] {

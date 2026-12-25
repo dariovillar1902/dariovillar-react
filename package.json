@@ -43,6 +43,9 @@
     ]
   },
   "jest": {
+    "testMatch": [
+      "**/src/**/*.test.js"
+    ],
     "moduleNameMapper": {
       "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
     }

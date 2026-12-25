@@ -26,9 +26,9 @@ export const PortfolioComponent = () => {
             {visible === proyectos && <AppsComponent />}
             <StackFilterComponent projects={proyectos} activeId={stack} />
             <ul className='obra-grid'>
-                {(hidden ? [...visible, hidden] : visible).map((proyecto) => (
+                {(hidden ? [...visible, hidden] : visible).map((proyecto, index) => (
                     <li key={proyecto.id}>
-                        <PortfolioItemComponent proyecto={proyecto} />
+                        <PortfolioItemComponent proyecto={proyecto} featured={index === 0} />
                     </li>
                 ))}
             </ul>
